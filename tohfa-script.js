@@ -373,9 +373,6 @@ const allProducts = [
     { name: "راقصه باليه كريستال ", price: 1900, img: "tohfa/kr0.jpeg", stock: 1 },
     { name: "كريستال حصان ", price:1750 , img: "tohfa/decorh.jpeg", stock: 1 },
 
-    { name: " طقم فاميلي 4 قطع", price:400 , img: "tohfa/3ela0.jpeg", stock: 3 },
-
-
     { name: "كره ارضيه شبكي", price: 1200, img: "tohfa/kora0.jpeg", stock: 1 },
     { name: "كره ارضيه ", price: 2200, img: "tohfa/kora.jpeg", stock: 1 },
     { name: "كره ارضيه استانلس", price: 1650, img: "tohfa/kora1.jpeg", stock: 1 },
@@ -387,6 +384,10 @@ const allProducts = [
     { name: " طقم طرابيزه 3 قطع ازرق", price: 1550, img: "tohfa/tbl.jpeg", stock: 1 },
     { name: " طقم طرابيزه قطعتين بابيبلو", price: 1650, img: "tohfa/tw.jpeg", stock: 1 },
     { name: "طرابيزه اسود", price: 650, img: "tohfa/tb1.jpeg", stock: 1 },
+    { name: " طقم فاميلي 4 قطع", price:400 , img: "tohfa/3ela0.jpeg", stock: 3 },
+    { name: " طقم فاميلي 4 قطع", price:400 , img: "tohfa/3ela0.jpeg", stock: 3 },
+    { name: " طقم فاميلي 4 قطع", price:400 , img: "tohfa/3ela0.jpeg", stock: 3 },
+
     { name: "ديكور اب", price: 450, img: "tohfa/decor0.jpeg", stock: 1 },
     { name: "بنت عوسه ابيض", price: 800, img: "tohfa/decor3.jpeg", stock: 1 },
     { name: "بنت عوسه مع طبق", price: 900, img: "tohfa/decor4.jpeg", stock: 1},
