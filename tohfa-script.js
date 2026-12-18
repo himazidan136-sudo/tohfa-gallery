@@ -385,8 +385,8 @@ const allProducts = [
     { name: " طقم طرابيزه قطعتين بابيبلو", price: 1650, img: "tohfa/tw.jpeg", stock: 1 },
     { name: "طرابيزه اسود", price: 650, img: "tohfa/tb1.jpeg", stock: 1 },
     { name: " طقم فاميلي 4 قطع", price:400 , img: "tohfa/3ela0.jpeg", stock: 3 },
-    { name: " طقم فاميلي 4 قطع", price:400 , img: "tohfa/3ela0.jpeg", stock: 3 },
-    { name: " طقم فاميلي 4 قطع", price:400 , img: "tohfa/3ela0.jpeg", stock: 3 },
+    { name: " طقم فاميلي 4 قطع", price:400 , img: "tohfa/3ela1.jpeg", stock: 3 },
+    { name: " طقم فاميلي 4 قطع", price:400 , img: "tohfa/3ela2.jpeg", stock: 3 },
 
     { name: "ديكور اب", price: 450, img: "tohfa/decor0.jpeg", stock: 1 },
     { name: "بنت عوسه ابيض", price: 800, img: "tohfa/decor3.jpeg", stock: 1 },
