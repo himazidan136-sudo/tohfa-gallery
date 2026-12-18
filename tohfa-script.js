@@ -398,7 +398,9 @@ const allProducts = [
 
     { name: "بلوره تاور", price: 400, img: "tohfa/decorb2.jpeg", stock: 1 },
     { name: "انتيكه اقراص ملونه", price: 500, img: "tohfa/decoran.jpeg", stock: 1 },
-    
+
+    { name: " اباجوره كوب مضيئه", price: , img: "tohfa/ab0.jpeg", stock: 3 },
+
     { name: " اباجوره يقطينه مضيئه", price:845 , img: "tohfa/decora.jpeg", stock: 1 },
 
     { name: "بوكس مناديل فخار ابيض", price:900 , img: "tohfa/mn.jpeg", stock: 1 },
