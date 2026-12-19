@@ -546,7 +546,13 @@ const allProducts = [
     { name: "بلوره تاور", price: 400, img: "tohfa/decorb2.jpeg", stock: 1 },
     { name: "انتيكه اقراص ملونه", price: 500, img: "tohfa/decoran.jpeg", stock: 1 },
 
-    { name: " اباجوره كوب مضيئه", price:850 , img: "tohfa/ab0.jpeg", stock: 3 },
+    { name: " اباجوره كوب مضيئه", price:850 , img: "tohfa/ab0.jpeg", stock: 3 
+         colors: [
+    { name: "أسود", hex: "#111111", img: "tohfa/sham3dan-b.jpeg", stock: 2 },
+    { name: "أبيض", hex: "#ffffff", img: "tohfa/sham3dan.jpeg", stock: 2 },
+    { name: "ذهبي", hex: "#d4af37", img: "tohfa/sham3dan-g.jpeg",  stock: 2}
+  ] },
+
     { name: " اباجوره شاين مضيئه", price:600 , img: "tohfa/ab3.jpeg", stock: 3 },
 
     { name: " اباجوره يقطينه مضيئه", price:845 , img: "tohfa/decora.jpeg", stock: 1 },
