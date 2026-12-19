@@ -499,9 +499,9 @@ function cartBtnAttr(item, available) {
 const allProducts = [
     { name: "شمعدان ايكيا ", price: "700 ج.م", img: "tohfa/sham3dan.jpeg", stock: 1,
   colors: [
-    { name: "أسود", hex: "#111111", img: "tohfa/vase/a-black.jpeg" },
-    { name: "أبيض", hex: "#ffffff", img: "tohfa/vase/a-white.jpeg", stock: 2 },
-    { name: "ذهبي", hex: "#d4af37", img: "tohfa/vase/a-gold.jpeg",  stock: 0 }
+    { name: "أسود", hex: "#111111", img: "tohfa/sham3dan.jpeg", stock: 2 },
+    { name: "أبيض", hex: "#ffffff", img: "tohfa/sham3dan.jpeg", stock: 2 },
+    { name: "ذهبي", hex: "#d4af37", img: "tohfa/sham3dan.jpeg",  stock: 2}
   ] }
     { name: "طقم شمعدان استرس معدن ", price: 750, img: "tohfa/sham3dan4.jpeg", stock: 2 },
     { name: "   طقم شمعدان اسود مموج", price: 1050, img: "tohfa/sham3dan5.jpeg", stock: 3 },
