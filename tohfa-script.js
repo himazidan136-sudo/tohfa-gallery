@@ -530,6 +530,13 @@ const allProducts = [
     { name: "طرابيزه اسود", price: 650, img: "tohfa/tb1.jpeg", stock: 1 },
     { name: " طقم فاميلي 4 قطع", price:400 , img: "tohfa/3ela0.jpeg", stock: 3 },
     { name: "انتيك حصان مضلع", price:800 , img: "tohfa/m0.jpeg", stock: 3 },
+    { name: "انتيك حصان مضلع", price:800 , img: "tohfa/m2.jpeg", stock: 3 },
+    { name: "انتيك حصان مضلع", price:800 , img: "tohfa/m3.jpeg", stock: 3 },
+    { name: "انتيك حصان مضلع", price:800 , img: "tohfa/m4.jpeg", stock: 3 },
+    { name: "انتيك حصان مضلع", price:800 , img: "tohfa/m5.jpeg", stock: 3 },
+    { name: "انتيك حصان مضلع", price:800 , img: "tohfa/m6.jpeg", stock: 3 },
+    { name: "انتيك حصان مضلع", price:800 , img: "tohfa/m7.jpeg", stock: 3 },
+    { name: "انتيك حصان مضلع", price:800 , img: "tohfa/m8.jpeg", stock: 3 },
 
     { name: "ديكور اب", price: 450, img: "tohfa/decor0.jpeg", stock: 1 },
     { name: "بنت عوسه ابيض", price: 800, img: "tohfa/decor3.jpeg", stock: 1 },
