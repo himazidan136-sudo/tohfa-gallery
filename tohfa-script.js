@@ -750,25 +750,25 @@ document.addEventListener('DOMContentLoaded', renderFlowers);
 
 const vasesProducts = [
 
-    { name: "   فاز زجاج وسط", price: "350 ج.م", img: "tohfa/vase/vg.jpeg", stock: 1 },
-    { name: "   فاز زجاج كبير", price: "400 ج.م", img: "tohfa/vase/vg0.jpeg", stock: 0},
-    { name: "   فاز زجاج كبير مستورد", price: "1200 ج.م", img: "tohfa/vase/vg1.jpeg", stock: 1 },
-    { name: "   فاز زجاج مربعات كبير مستورد", price: "1200 ج.م", img: "tohfa/vase/vg2.jpeg", stock: 1 },
-    { name: "   فاز زجاج اخضر كبير مستورد", price: "1200 ج.م", img: "tohfa/vase/vg3.jpeg", stock: 1 },
-    { name: "   فاز زجاج اخضر صغير مستورد", price: "800 ج.م", img: "tohfa/vase/vg4.jpeg", stock: 1 },
+    { name: "فاز زجاج وسط", price: "350 ج.م", img: "tohfa/vase/vg.jpeg", stock: 1 },
+    { name: "فاز زجاج كبير", price: "400 ج.م", img: "tohfa/vase/vg0.jpeg", stock: 0},
+    { name: "فاز زجاج كبير مستورد", price: "1200 ج.م", img: "tohfa/vase/vg1.jpeg", stock: 1 },
+    { name: "فاز زجاج مربعات كبير مستورد", price: "1200 ج.م", img: "tohfa/vase/vg2.jpeg", stock: 1 },
+    { name: " فاز زجاج اخضر كبير مستورد", price: "1200 ج.م", img: "tohfa/vase/vg3.jpeg", stock: 1 },
+    { name: " فاز زجاج اخضر صغير مستورد", price: "800 ج.م", img: "tohfa/vase/vg4.jpeg", stock: 1 },
 
 
-    { name: "   فاز خوص كبير", price: "1100 ج.م", img: "tohfa/vase/vk.jpeg", stock: 1 },
-    { name: "   فاز خوص صغير", price: "800 ج.م", img: "tohfa/vase/vk0.jpeg", stock: 1 },
+    { name: "فاز خوص كبير", price: "1100 ج.م", img: "tohfa/vase/vk.jpeg", stock: 1 },
+    { name: "فاز خوص صغير", price: "800 ج.م", img: "tohfa/vase/vk0.jpeg", stock: 1 },
 
-    { name: "   طقم فاز فخار صغير", price: "600 ج.م", img: "tohfa/vase/b.jpeg", stock: 1 },
-    { name: "   طقم فاز فخار جركن", price: "1100 ج.م", img: "tohfa/vase/b1.jpeg", stock: 1 },
-    { name: "   طقم فاز فخار كندا", price: "1050 ج.م", img: "tohfa/vase/b3.jpeg", stock: 1 },
-    { name: "    فاز فخار حلقات", price: "500 ج.م", img: "tohfa/vase/b2.jpeg", stock: 1 },
-    { name: "    فاز فخار معوج", price: "500 ج.م", img: "tohfa/vase/b4.jpeg", stock: 1 ,
+    { name: "طقم فاز فخار صغير", price: "600 ج.م", img: "tohfa/vase/b.jpeg", stock: 1 },
+    { name: "طقم فاز فخار جركن", price: "1100 ج.م", img: "tohfa/vase/b1.jpeg", stock: 1 },
+    { name: "طقم فاز فخار كندا", price: "1050 ج.م", img: "tohfa/vase/b3.jpeg", stock: 1 },
+    { name: "فاز فخار حلقات", price: "500 ج.م", img: "tohfa/vase/b2.jpeg", stock: 1 },
+    { name: " فاز فخار معوج", price: "500 ج.م", img: "tohfa/vase/b4.jpeg", stock: 1 ,
          colors: [
     { name: "أبيض", hex: "#ffffff", img: "tohfa/vase/b4.jpeg", stock: 1 },
-    { name: "ذهبي", hex: "#ba2e1b", img: "tohfa/vase/b-g.jpeg",  stock: 1}
+    { name: "ذهبي", hex: "#ba2e1b", img: "tohfa/vase/b4-g.jpeg",  stock: 1}
   ] },
     
     { name: " فاز فخار حلزوني صغير", price: "200 ج.م", img: "tohfa/vase/b5-s.jpeg", stock: 1 },
