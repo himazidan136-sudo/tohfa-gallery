@@ -686,7 +686,7 @@ const flowerProducts = [
     { name: "فرع كريستال مستورد  ", price: "90 ج.م", img: "tohfa/z/z14.jpeg", stock: 1 },
 
         { name: " مقزمه وجه مستورد  ", price: "550 ج.م", img: "tohfa/z/m.jpeg", stock: 1 },
-        { name: " مقزمه وجه مستورد  ", price: "550 ج.م", img: "tohfa/z/m0.jpeg", stock: 1 },
+        { name: " مقزمه ابيض دائري مستورد  ", price: "600 ج.م", img: "tohfa/z/m0.jpeg", stock: 1 },
         { name: " مقزمه وجه مستورد  ", price: "550 ج.م", img: "tohfa/z/m1.jpeg", stock: 1 },
         { name: " مقزمه وجه مستورد  ", price: "550 ج.م", img: "tohfa/z/m2.jpeg", stock: 1 },
         { name: " مقزمه وجه مستورد  ", price: "550 ج.م", img: "tohfa/z/m3.jpeg", stock: 1 },
