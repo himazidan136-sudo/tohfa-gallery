@@ -502,7 +502,8 @@ const allProducts = [
     { name: "أسود", hex: "#111111", img: "tohfa/sham3dan-b.jpeg", stock: 2 },
     { name: "أبيض", hex: "#ffffff", img: "tohfa/sham3dan.jpeg", stock: 2 },
     { name: "ذهبي", hex: "#d4af37", img: "tohfa/sham3dan-g.jpeg",  stock: 2}
-  ] }
+  ] },
+
     { name: "طقم شمعدان استرس معدن ", price: 750, img: "tohfa/sham3dan4.jpeg", stock: 2 },
     { name: "   طقم شمعدان اسود مموج", price: 1050, img: "tohfa/sham3dan5.jpeg", stock: 3 },
     { name: " طقم شمعدان معدن كريستال ", price: 550, img: "tohfa/sham3dan6.jpeg", stock: 2 },
