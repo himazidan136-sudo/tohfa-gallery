@@ -520,7 +520,6 @@ const allProducts = [
     { name: "كره ارضيه شبكي", price: 1200, img: "tohfa/kora0.jpeg", stock: 1 },
     { name: "كره ارضيه ", price: 2200, img: "tohfa/kora.jpeg", stock: 1 },
     { name: "كره ارضيه استانلس", price: 1650, img: "tohfa/kora1.jpeg", stock: 1 },
-    { name: "مبخره هيدستينس", price: 600, img: "tohfa/mab5ara.jpg.jpeg", stock: 1 },
     { name: "مبخره هيدستينس افريقيه", price: 630, img: "tohfa/decorm.jpeg", stock: 1 },
     { name: "مبخره شلال", price: 700, img: "tohfa/mab5aras.jpeg", stock: 1 },
     { name: "مبخره شلال بوزي", price: 550, img: "tohfa/mab5aras0.jpeg", stock: 1 },
