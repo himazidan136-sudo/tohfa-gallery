@@ -778,7 +778,7 @@ const vasesProducts = [
     { name: "    فاز فخار معوج", price: "250 ج.م", img: "tohfa/vase/b6-s.jpeg", stock: 1 },
     { name: "    فاز فخار معوج", price: "400 ج.م", img: "tohfa/vase/b6-l.jpeg", stock: 1 },
 
-    { name: "   طقم فاز فخار كبير", price: "700 ج.م", img: "tohfa/vase/vasef.jpeg", stock: 1 ,
+    { name: "   طقم فاز فخار كبير", price: "1100 ج.م", img: "tohfa/vase/vasef.jpeg", stock: 1 ,
      colors: [
     { name: "اورنج", hex: "#df6610", img:"tohfa/vase/vasef.jpeg", stock: 1 },
     { name: "ابيض", hex: "#ffffff", img: "tohfa/vase/vasef0.jpeg",  stock: 1}
