@@ -690,7 +690,11 @@ const flowerProducts = [
         { name: " مقزمه باكيرا مستورد  ", price: "550 ج.م", img: "tohfa/z/m1.jpeg", stock: 1 },
         { name: " مقزمه بونصاي صنوبر مستورد  ", price: "550 ج.م", img: "tohfa/z/m2.jpeg", stock: 1 },
         { name: " مقزمه ورد احمر مستورد  ", price: "400 ج.م", img: "tohfa/z/m3.jpeg", stock: 1 },
-        { name: " مقزمه لافندر مستورد  ", price: "550 ج.م", img: "tohfa/z/m4.jpeg", stock: 1 },
+        { name: " مقزمه لافندر مستورد  ", price: "550 ج.م", img: "tohfa/z/m4.jpeg", stock: 1 ,
+            colors: [
+    { name: "رمادي", hex: "#514a4a", img: "tohfa/z/m4.jpeg", stock: 1 },
+    { name: "أبيض", hex: "#ffffff", img: "tohfa/z/m4-g.jpeg", stock: 1 },
+  ] },
         { name: " مقزمه وجه مستورد  ", price: "550 ج.م", img: "tohfa/z/m4-r.jpeg", stock: 1 },
         { name: " مقزمه صنوبر مستورد  ", price: "450 ج.م", img: "tohfa/z/m5.jpeg", stock: 1 },
 
