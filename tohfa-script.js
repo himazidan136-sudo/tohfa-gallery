@@ -534,9 +534,9 @@ const allProducts = [
     { name: "انتيك ارنب جالس", price:700 , img: "tohfa/m3.jpeg", stock: 2},
     { name: "انتيك ارنب سماعه", price:600 , img: "tohfa/m4.jpeg", stock: 3 },
     { name: "انتيك ارنب فاشون", price:1100 , img: "tohfa/m5.jpeg", stock: 3 },
-    { name: "انتيك ميكي ", price:1400 , img: "tohfa/m6.jpeg", stock: 3 },
+    { name: "انتيك ميكي ", price:1400 , img: "tohfa/m7.jpeg", stock: 3 },
     { name: "انتيك دب فايبر جلاس", price:1900 , img: "tohfa/m7.jpeg", stock: 3 },
-    { name: "انتيك حصان مضلع", price:800 , img: "tohfa/m8.jpeg", stock: 3 },
+    { name: "انتيك ماسك زوجي", price:500 , img: "tohfa/m8.jpeg", stock: 3 },
 
     { name: "ديكور اب", price: 450, img: "tohfa/decor0.jpeg", stock: 1 },
     { name: "بنت عوسه ابيض", price: 800, img: "tohfa/decor3.jpeg", stock: 1 },
