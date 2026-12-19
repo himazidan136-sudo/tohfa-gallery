@@ -766,10 +766,11 @@ const vasesProducts = [
     { name: "   طقم فاز فخار كندا", price: "1050 ج.م", img: "tohfa/vase/b3.jpeg", stock: 1 },
     { name: "    فاز فخار حلقات", price: "500 ج.م", img: "tohfa/vase/b2.jpeg", stock: 1 },
     { name: "    فاز فخار معوج", price: "500 ج.م", img: "tohfa/vase/b4.jpeg", stock: 1 },
+    
     { name: " فاز فخار حلزوني صغير", price: "200 ج.م", img: "tohfa/vase/b5-s.jpeg", stock: 1 },
-    { name: " فاز فخار حلزوني كبير", price: "700 ج.م", img: "tohfa/vase/b5-l.jpeg", stock: 1 },
-    { name: "    فاز فخار معوج", price: "700 ج.م", img: "tohfa/vase/b6-s.jpeg", stock: 1 },
-    { name: "    فاز فخار معوج", price: "700 ج.م", img: "tohfa/vase/b6-l.jpeg", stock: 1 },
+    { name: " فاز فخار حلزوني كبير", price: "300 ج.م", img: "tohfa/vase/b5-l.jpeg", stock: 1 },
+    { name: "    فاز فخار معوج", price: "250 ج.م", img: "tohfa/vase/b6-s.jpeg", stock: 1 },
+    { name: "    فاز فخار معوج", price: "400 ج.م", img: "tohfa/vase/b6-l.jpeg", stock: 1 },
 
     { name: "   طقم فاز فخار اورنج", price: "700 ج.م", img: "tohfa/vase/vasef.jpeg", stock: 1 },
     { name: "  فاز فخار رمادي ", price: "500 ج.م", img: "tohfa/vase/vasef5.jpeg", stock: 1 },
