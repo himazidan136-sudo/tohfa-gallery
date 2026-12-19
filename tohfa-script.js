@@ -353,9 +353,146 @@ document.addEventListener('click', function(e) {
      لمنتج معينه من غير عد كمية.
    - أي منتج من غير stock ومن غير available بيتحسب متاح تلقائيًا.
    ========================================================== */
+/* ==========================================================
+   🎨 ألوان المنتج (اختياري لأي منتج)
+   عشان منتج يبقى له ألوان، ضيف له خانة colors جوه بياناته:
+
+   { name: "فاز سيراميك", price: "700 ج.م", img: "tohfa/vase/a.jpeg", stock: 1,
+     colors: [
+        { name: "أسود", hex: "#111111", img: "tohfa/vase/a-black.jpeg" },
+        { name: "أبيض", hex: "#ffffff", img: "tohfa/vase/a-white.jpeg", stock: 2 },
+        { name: "ذهبي", hex: "#d4af37", img: "tohfa/vase/a-gold.jpeg",  stock: 0 }
+     ] }
+
+   - name : اسم اللون (بيظهر للعميل وبيتكتب في الطلب).      (مطلوب)
+   - hex  : لون الدايرة (#111 أو red). لو مش مكتوب بيظهر زرار بالاسم. (اختياري)
+   - img  : صورة المنتج بالون ده، بتظهر لما العميل يختاره.   (اختياري)
+   - stock: الكمية المتاحة من اللون ده. لو مش مكتوب بنستخدم stock المنتج
+            (يعني كل لون عنده نفس الكمية). stock: 0 = اللون ده خلص.
+   المنتج كله بيتعلّم Sold Out لما كل ألوانه تخلص.
+   ========================================================== */
+function hasColors(item) {
+    return Array.isArray(item.colors) && item.colors.length > 0;
+}
+
+function colorStock(item, color) {
+    if (typeof color.stock === 'number') return color.stock;
+    if (typeof item.stock === 'number') return item.stock;
+    return Infinity;
+}
+
+function colorAvailable(item, color) {
+    return color.available !== false && colorStock(item, color) > 0;
+}
+
 function isAvailable(item) {
+    if (hasColors(item)) return item.colors.some(c => colorAvailable(item, c));
     if (typeof item.stock === 'number') return item.stock > 0;
     return item.available !== false;
+}
+
+// القوايم بالمفتاح بتاعها (بتتنده وقت الضغط، فمفيش مشكلة إنها متعرّفة تحت)
+function getColorList(key) {
+    const lists = { all: allProducts, flowers: flowerProducts, vases: vasesProducts, wall: wallProducts };
+    return lists[key] || [];
+}
+
+// صورة الكارت الأولى: لو لون واحد بس متاح وله صورة، بنعرضها
+function cardImg(item) {
+    if (!hasColors(item)) return item.img;
+    const avail = item.colors.filter(c => colorAvailable(item, c));
+    return (avail.length === 1 && avail[0].img) ? avail[0].img : item.img;
+}
+
+// شريط اختيار الألوان اللي بيتحط تحت السعر
+function colorPickerHtml(item, key, idx) {
+    if (!hasColors(item)) return '';
+    const avail = item.colors.filter(c => colorAvailable(item, c));
+    const pre = avail.length === 1 ? item.colors.indexOf(avail[0]) : -1; // لون واحد متاح = بيتختار لوحده
+    const swatches = item.colors.map((c, i) => {
+        const ok = colorAvailable(item, c);
+        const cls = 'color-swatch' + (c.hex ? '' : ' text') + (ok ? '' : ' sold') + (i === pre ? ' selected' : '');
+        const style = c.hex ? ` style="--swatch:${c.hex}"` : '';
+        return `<button type="button" class="${cls}"${style} title="${c.name}" data-color="${i}" ${ok ? '' : 'disabled'} onclick="pickColor(this)">${c.hex ? '' : c.name}</button>`;
+    }).join('');
+    return `<div class="color-picker" data-list="${key}" data-idx="${idx}" data-selected="${pre}">
+                        <span class="color-label">اللون: <b class="color-name">${pre >= 0 ? item.colors[pre].name : 'اختار اللون'}</b></span>
+                        <div class="color-swatches">${swatches}</div>
+                    </div>`;
+}
+
+// لما العميل يدوس على لون: نعلّمه ونبدّل صورة الكارت
+function pickColor(btn) {
+    const picker = btn.closest('.color-picker');
+    const card = btn.closest('.product-card');
+    if (!picker || !card) return;
+    const item = getColorList(picker.dataset.list)[picker.dataset.idx];
+    if (!item) return;
+    const color = item.colors[btn.dataset.color];
+    picker.querySelectorAll('.color-swatch').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    picker.dataset.selected = btn.dataset.color;
+    picker.querySelector('.color-name').textContent = color.name;
+    picker.classList.remove('need-pick');
+
+    const img = card.querySelector('.product-img');
+    if (img && color.img && img.getAttribute('src') !== color.img) {
+        img.classList.add('color-swap');
+        const done = () => img.classList.remove('color-swap');
+        img.onload = done;
+        img.onerror = done;
+        img.src = color.img;
+    }
+}
+
+// اللون اللي اتختار للكارت اللي فيه الزرار ده (أو تنبيه لو لسه ماتختارش)
+function getSelectedColor(btn) {
+    const card = btn.closest('.product-card');
+    const picker = card && card.querySelector('.color-picker');
+    if (!picker) return null;
+    const item = getColorList(picker.dataset.list)[picker.dataset.idx];
+    const i = parseInt(picker.dataset.selected, 10);
+    if (!item || isNaN(i) || i < 0) {
+        picker.classList.add('need-pick');
+        setTimeout(() => picker.classList.remove('need-pick'), 1200);
+        alert('اختار اللون الأول');
+        return null;
+    }
+    return { item, color: item.colors[i] };
+}
+
+// اسم المنتج بعد ما اللون يتضاف له (ده اللي بيظهر في السلة وفي إيميل الطلب)
+function colorizedName(item, color) {
+    return String(item.name).trim() + ' - لون ' + color.name;
+}
+
+function orderColor(btn) {
+    const sel = getSelectedColor(btn);
+    if (!sel) return;
+    const priceText = (typeof sel.item.price === 'number') ? sel.item.price + ' ج.م' : sel.item.price;
+    openOrderForm(colorizedName(sel.item, sel.color), priceText);
+}
+
+function cartColor(btn) {
+    const sel = getSelectedColor(btn);
+    if (!sel) return;
+    const stock = colorStock(sel.item, sel.color);
+    addToCart(colorizedName(sel.item, sel.color), sel.item.price, sel.color.img || sel.item.img,
+              isFinite(stock) ? stock : undefined, btn);
+}
+
+// خصائص زراري "طلب" و"🛒": المنتج العادي زي ما كان، والمنتج اللي له ألوان بيستخدم دوال الألوان
+function orderBtnAttr(item, available, priceText) {
+    if (!available) return 'disabled';
+    if (hasColors(item)) return 'onclick="orderColor(this)"';
+    return `onclick="openOrderForm('${item.name}', '${priceText}')"`;
+}
+
+function cartBtnAttr(item, available) {
+    if (!available) return 'disabled';
+    if (hasColors(item)) return 'onclick="cartColor(this)"';
+    const priceArg = (typeof item.price === 'number') ? item.price : `'${item.price}'`;
+    return `onclick="addToCart('${item.name}', ${priceArg}, '${item.img}', ${typeof item.stock === 'number' ? item.stock : 'undefined'})"`;
 }
 
 // 1. مخزن المنتجات (ضيف هنا كل المنتجات اللي معاك في ثواني)
@@ -463,17 +600,18 @@ function renderProducts() {
 
     container.innerHTML = ''; // تنظيف المكان الأول
 
-    allProducts.forEach(product => {
+    allProducts.forEach((product, idx) => {
         const available = isAvailable(product);
         container.innerHTML += `
             <div class="product-card glass-card ${available ? '' : 'out-of-stock'}">
-                <img src="${product.img}" class="product-img" loading="lazy">
+                <img src="${cardImg(product)}" class="product-img" loading="lazy">
                 ${available ? '' : '<span class="out-of-stock-badge">Sold Out</span>'}
                 <span class="product-name">${product.name}</span>
                 <span class="product-price">${product.price} ج.م</span>
+                    ${colorPickerHtml(product, 'all', idx)}
                 <div class="btn-group">
-                    <button class="order-btn" ${available ? `onclick="openOrderForm('${product.name}', '${product.price} ج.م')"` : 'disabled'}>طلب</button>
-                    <button class="add-to-cart-btn" ${available ? `onclick="addToCart('${product.name}', ${product.price}, '${product.img}', ${typeof product.stock === 'number' ? product.stock : 'undefined'})"` : 'disabled'}>🛒</button>
+                    <button class="order-btn" ${orderBtnAttr(product, available, product.price + ' ج.م')}>طلب</button>
+                    <button class="add-to-cart-btn" ${cartBtnAttr(product, available)}>🛒</button>
                 </div>
             </div>
         `;
@@ -565,17 +703,18 @@ function renderFlowers() {
     if (container) {
         container.innerHTML = ''; 
         
-        flowerProducts.forEach(item => {
+        flowerProducts.forEach((item, idx) => {
             const available = isAvailable(item);
             container.innerHTML += `
                 <div class="product-card glass-card ${available ? '' : 'out-of-stock'}">
-                    <img src="${item.img}" class="product-img">
+                    <img src="${cardImg(item)}" class="product-img">
                     ${available ? '' : '<span class="out-of-stock-badge">Sold Out</span>'}
                     <span class="product-name">${item.name}</span>
                     <span class="product-price">${item.price}</span>
+                    ${colorPickerHtml(item, 'flowers', idx)}
                     <div class="btn-group">
-                        <button class="order-btn" ${available ? `onclick="openOrderForm('${item.name}', '${item.price}')"` : 'disabled'}>طلب</button>
-                        <button class="add-to-cart-btn" ${available ? `onclick="addToCart('${item.name}', '${item.price}', '${item.img}', ${typeof item.stock === 'number' ? item.stock : 'undefined'})"` : 'disabled'}>🛒</button>
+                        <button class="order-btn" ${orderBtnAttr(item, available, item.price)}>طلب</button>
+                        <button class="add-to-cart-btn" ${cartBtnAttr(item, available)}>🛒</button>
                     </div>
                 </div>
             `;
@@ -641,17 +780,18 @@ function rendervases() {
     if (container) {
         container.innerHTML = ''; 
         
-        vasesProducts.forEach(item => {
+        vasesProducts.forEach((item, idx) => {
             const available = isAvailable(item);
             container.innerHTML += `
                 <div class="product-card glass-card ${available ? '' : 'out-of-stock'}">
-                    <img src="${item.img}" class="product-img">
+                    <img src="${cardImg(item)}" class="product-img">
                     ${available ? '' : '<span class="out-of-stock-badge">Sold Out</span>'}
                     <span class="product-name">${item.name}</span>
                     <span class="product-price">${item.price}</span>
+                    ${colorPickerHtml(item, 'vases', idx)}
                     <div class="btn-group">
-                        <button class="order-btn" ${available ? `onclick="openOrderForm('${item.name}', '${item.price}')"` : 'disabled'}>طلب</button>
-                        <button class="add-to-cart-btn" ${available ? `onclick="addToCart('${item.name}', '${item.price}', '${item.img}', ${typeof item.stock === 'number' ? item.stock : 'undefined'})"` : 'disabled'}>🛒</button>
+                        <button class="order-btn" ${orderBtnAttr(item, available, item.price)}>طلب</button>
+                        <button class="add-to-cart-btn" ${cartBtnAttr(item, available)}>🛒</button>
                     </div>
                 </div>
             `;
@@ -728,17 +868,18 @@ function renderwall() {
     if (container) {
         container.innerHTML = ''; 
         
-       wallProducts.forEach(item => {
+       wallProducts.forEach((item, idx) => {
             const available = isAvailable(item);
             container.innerHTML += `
                 <div class="product-card glass-card ${available ? '' : 'out-of-stock'}">
-                    <img src="${item.img}" class="product-img">
+                    <img src="${cardImg(item)}" class="product-img">
                     ${available ? '' : '<span class="out-of-stock-badge">Sold Out</span>'}
                     <span class="product-name">${item.name}</span>
                     <span class="product-price">${item.price}</span>
+                    ${colorPickerHtml(item, 'wall', idx)}
                     <div class="btn-group">
-                        <button class="order-btn" ${available ? `onclick="openOrderForm('${item.name}', '${item.price}')"` : 'disabled'}>طلب</button>
-                        <button class="add-to-cart-btn" ${available ? `onclick="addToCart('${item.name}', '${item.price}', '${item.img}', ${typeof item.stock === 'number' ? item.stock : 'undefined'})"` : 'disabled'}>🛒</button>
+                        <button class="order-btn" ${orderBtnAttr(item, available, item.price)}>طلب</button>
+                        <button class="add-to-cart-btn" ${cartBtnAttr(item, available)}>🛒</button>
                     </div>
                 </div>
             `;
