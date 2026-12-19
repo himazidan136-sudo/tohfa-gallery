@@ -548,9 +548,9 @@ const allProducts = [
 
     { name: " اباجوره كوب مضيئه", price:850 , img: "tohfa/ab0.jpeg", stock: 3 ,
   colors: [
-    { name: "أسود", hex: "#111111", img: "tohfa/sham3dan-b.jpeg", stock: 2 },
-    { name: "أبيض", hex: "#ffffff", img: "tohfa/sham3dan.jpeg", stock: 2 },
-    { name: "ذهبي", hex: "#d4af37", img: "tohfa/sham3dan-g.jpeg",  stock: 2}
+    { name: "أسود", hex: "#111111", img: "ab.jpeg", stock: 2 },
+    { name: "أبيض", hex: "#ffffff", img: "tohfa/ab.jpeg", stock: 2 },
+    { name: "ذهبي", hex: "#d4af37", img: "tohfa/ab.jpeg",  stock: 2}
   ] },
 
     { name: " اباجوره شاين مضيئه", price:600 , img: "tohfa/ab3.jpeg", stock: 3 },
