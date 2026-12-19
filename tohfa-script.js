@@ -762,7 +762,7 @@ const vasesProducts = [
     { name: "طقم فاز فخار صغير", price: "600 ج.م", img: "tohfa/vase/b.jpeg", stock: 1 ,
          colors: [
     { name: "بيج", hex: "#d9d8a8", img:"tohfa/vase/b.jpeg", stock: 1 },
-    { name: "بني", hex: "#05583e", img: "tohfa/vase/b-b.jpeg",  stock: 1}
+    { name: "بني", hex: "#342a06", img: "tohfa/vase/b-b.jpeg",  stock: 1}
   ] },
     { name: "طقم فاز فخار جركن", price: "1100 ج.م", img: "tohfa/vase/b1.jpeg", stock: 1 },
     { name: "طقم فاز فخار كندا", price: "1050 ج.م", img: "tohfa/vase/b3.jpeg", stock: 1 },
