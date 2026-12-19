@@ -755,15 +755,15 @@ const vasesProducts = [
     { name: "فاز زجاج كبير مستورد", price: "1200 ج.م", img: "tohfa/vase/vg1.jpeg", stock: 1 },
     { name: "فاز زجاج مربعات كبير مستورد", price: "1200 ج.م", img: "tohfa/vase/vg2.jpeg", stock: 1 },
     { name: " فاز زجاج اخضر كبير مستورد", price: "1200 ج.م", img: "tohfa/vase/vg3.jpeg", stock: 1 },
-    { name: " فاز زجاج اخضر صغير مستورد", price: "800 ج.م", img: "tohfa/vase/vg4.jpeg", stock: 1 ,
-         colors: [
-    { name: "رمادي", hex: "#8c7979", img:"tohfa/vase/vasef5.jpeg", stock: 1 },
-    { name: "اخضر", hex: "#05583e", img: "tohfa/vase/vg4.jpeg",  stock: 1}
-  ] },
+    { name: " فاز زجاج اخضر صغير مستورد", price: "800 ج.م", img: "tohfa/vase/vg4.jpeg", stock: 1 },
 
     { name: "فاز خوص كبير", price: "1100 ج.م", img: "tohfa/vase/vk.jpeg", stock: 1 },
     { name: "فاز خوص صغير", price: "800 ج.م", img: "tohfa/vase/vk0.jpeg", stock: 1 },
-    { name: "طقم فاز فخار صغير", price: "600 ج.م", img: "tohfa/vase/b.jpeg", stock: 1 },
+    { name: "طقم فاز فخار صغير", price: "600 ج.م", img: "tohfa/vase/b.jpeg", stock: 1 ,
+         colors: [
+    { name: "رمادي", hex: "#8c7979", img:"tohfa/vase/vasef5.jpeg", stock: 1 },
+    { name: "اخضر", hex: "#05583e", img: "tohfa/vase/vasef6.jpeg",  stock: 1}
+  ] },
     { name: "طقم فاز فخار جركن", price: "1100 ج.م", img: "tohfa/vase/b1.jpeg", stock: 1 },
     { name: "طقم فاز فخار كندا", price: "1050 ج.م", img: "tohfa/vase/b3.jpeg", stock: 1 },
     { name: "فاز فخار حلقات", price: "500 ج.م", img: "tohfa/vase/b2.jpeg", stock: 1 },
