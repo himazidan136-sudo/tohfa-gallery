@@ -666,13 +666,9 @@ const flowerProducts = [
     { name: "براعم 2 لون مستورد  ", price: "150 ج.م", img: "tohfa/z/z17.jpeg", stock: 1 },
     { name: "براعم 5 ورده بينك مستورد  ", price: "110 ج.م", img: "tohfa/z/z18.jpeg", stock: 1 },
     { name: "براعم 5 ورده لبني مستورد  ", price: "110 ج.م", img: "tohfa/z/z19.jpeg", stock: 1 },
-    { name: "براعم 5 ورده بنفسجي مستورد  ", price: "110 ج.م", img: "tohfa/z/z21.jpeg", stock: 1 },
-    { name: "براعم 5 ورده وردي مستورد  ", price: "110 ج.م", img: "tohfa/z/z22.jpeg", stock: 1 },
 
     { name: "فرع عباد شمس مستورد  ", price: "295 ج.م", img: "tohfa/z/z1.jpeg", stock: 1 },
     { name: "فرع كريز مستورد  ", price: "320 ج.م", img: "tohfa/z/z2.jpeg", stock: 1 },
-    { name: "بيبي فلاور 8 فرع مستورد ", price: "250 ج.م", img: "tohfa/z/z3.jpeg", stock: 1 },
-    { name: "فروع نباتات مختلفه اخضر ", price: "235 ج.م", img: "tohfa/z/z4.jpeg", stock: 1 },
     { name: "فروع نباتات مختلفه اخضر ", price: "235 ج.م", img: "tohfa/z/z5.jpeg", stock: 1 },
     { name: "فرع كالبتوس مستورد  ", price: "170 ج.م", img: "tohfa/z/z7.jpeg", stock: 1 },
     { name: "جهنميه اسود مستورد  ", price: "175 ج.م", img: "tohfa/z/z8.jpeg", stock: 1 },
@@ -681,7 +677,6 @@ const flowerProducts = [
     { name: "فرع 70 سم دهبي مستورد ", price: "145 ج.م", img: "tohfa/z/z11.jpeg", stock: 1 },
     { name: "فروع نباتات مختلفه اخضر ", price: "235 ج.م", img: "tohfa/z/z12.jpeg", stock: 1 },
     { name: "بامبو 19 ورقه سباعي مستورد ", price: "195 ج.م", img: "tohfa/z/z13.jpeg", stock: 1 },
-    { name: "فرع كريستال مستورد  ", price: "90 ج.م", img: "tohfa/z/z14.jpeg", stock: 1 },
 
         { name: " مقزمه وجه مستورد  ", price: "550 ج.م", img: "tohfa/z/m.jpeg", stock: 1 },
         { name: " مقزمه ابيض دائري مستورد  ", price: "600 ج.م", img: "tohfa/z/m0.jpeg", stock: 1 },
