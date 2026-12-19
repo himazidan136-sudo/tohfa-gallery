@@ -497,7 +497,7 @@ function cartBtnAttr(item, available) {
 
 // 1. مخزن المنتجات (ضيف هنا كل المنتجات اللي معاك في ثواني)
 const allProducts = [
-    { name: "شمعدان ايكيا ", price: "700 ج.م", img: "tohfa/sham3dan.jpeg", stock: 1,
+    { name: "شمعدان ايكيا مستورد", price: "400 ج.م", img: "tohfa/sham3dan.jpeg", stock: 1,
   colors: [
     { name: "أسود", hex: "#111111", img: "tohfa/sham3dan-b.jpeg", stock: 2 },
     { name: "أبيض", hex: "#ffffff", img: "tohfa/sham3dan.jpeg", stock: 2 },
