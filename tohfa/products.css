@@ -713,3 +713,101 @@ body.stop-scrolling {
     color: var(--primary); /* يقلب طوبي عند الوقوف عليه */
     transform: rotate(90deg);
 }
+
+/* ==========================================================
+   🆕 قسم الزهور (صفحة flowers.html): إضاءة وسطوع أقل من باقي
+   الأقسام. القواعد دي بتشتغل بس في الصفحة اللي فيها #flowers-list،
+   فباقي الصفحات مبتتأثرش.
+   للتحكم في الدرجة غيّر رقم brightness: 1 = زي الصورة الأصلية،
+   وأقل من 1 = أغمق (مثلاً 0.8 أغمق، 0.95 أخف).
+   ========================================================== */
+body:has(#flowers-list) .product-img {
+    background: rgba(255, 255, 255, 0.04);
+}
+body:has(#flowers-list) .product-img img {
+    filter: brightness(0.9) contrast(1.02) saturate(1);
+}
+body:has(#flowers-list) .product-card.out-of-stock .product-img img {
+    filter: brightness(0.9) contrast(1.02) grayscale(85%); /* المنتج الخالص يفضل رمادي */
+}
+body:has(#flowers-list) .image-lightbox img {
+    filter: brightness(0.9) contrast(1.02) saturate(1); /* الصورة المكبّرة تتماشى مع الكارت */
+}
+
+/* ==========================================================
+   🎨 اختيار ألوان المنتج (الدواير تحت السعر في كارت المنتج)
+   ========================================================== */
+.color-picker {
+    width: 100%;
+    margin: 0 0 12px;
+    text-align: center;
+}
+.color-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+.color-label b { color: var(--primary); }
+.color-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+.color-swatch {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--swatch, #888);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.color-swatch:hover { transform: scale(1.12); }
+.color-swatch.selected {
+    border-color: #fff;
+    box-shadow: 0 0 0 2px var(--primary);
+    transform: scale(1.1);
+}
+/* لو اللون ماله hex: بيظهر كزرار بالاسم بدل الدايرة */
+.color-swatch.text {
+    width: auto;
+    height: auto;
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.8rem;
+}
+.color-swatch.text.selected { background: var(--primary); }
+/* لون خلص: باهت وعليه خط مائل */
+.color-swatch.sold {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+.color-swatch.sold:hover { transform: none; }
+.color-swatch.sold::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -3px;
+    width: 2px;
+    height: calc(100% + 6px);
+    background: #ff6b6b;
+    transform: translateX(-50%) rotate(45deg);
+}
+/* تنبيه لما العميل يطلب من غير ما يختار لون */
+.color-picker.need-pick { animation: colorShake 0.4s; }
+.color-picker.need-pick .color-label b { color: #ff7b7b; }
+@keyframes colorShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+/* انتقال ناعم لما صورة الكارت تتبدّل مع اللون */
+.product-img { transition: opacity 0.25s; }
+.product-img.color-swap { opacity: 0.35; }
