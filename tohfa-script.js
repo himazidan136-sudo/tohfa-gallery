@@ -685,7 +685,14 @@ const flowerProducts = [
     { name: "بامبو 19 ورقه سباعي مستورد ", price: "195 ج.م", img: "tohfa/z/z13.jpeg", stock: 1 },
     { name: "فرع كريستال مستورد  ", price: "90 ج.م", img: "tohfa/z/z14.jpeg", stock: 1 },
 
-        { name: " مقزمه وجه مستورد  ", price: "520 ج.م", img: "tohfa/z/m.jpeg", stock: 1 },
+        { name: " مقزمه وجه مستورد  ", price: "550 ج.م", img: "tohfa/z/m.jpeg", stock: 1 },
+        { name: " مقزمه وجه مستورد  ", price: "550 ج.م", img: "tohfa/z/m0.jpeg", stock: 1 },
+        { name: " مقزمه وجه مستورد  ", price: "550 ج.م", img: "tohfa/z/m1.jpeg", stock: 1 },
+        { name: " مقزمه وجه مستورد  ", price: "550 ج.م", img: "tohfa/z/m2.jpeg", stock: 1 },
+        { name: " مقزمه وجه مستورد  ", price: "550 ج.م", img: "tohfa/z/m3.jpeg", stock: 1 },
+        { name: " مقزمه وجه مستورد  ", price: "550 ج.م", img: "tohfa/z/m4.jpeg", stock: 1 },
+        { name: " مقزمه وجه مستورد  ", price: "550 ج.م", img: "tohfa/z/m4-r.jpeg", stock: 1 },
+        { name: " مقزمه وجه مستورد  ", price: "550 ج.م", img: "tohfa/z/m5.jpeg", stock: 1 },
 
     { name: " مقزمه معدن مضيئه ابيض ", price: "520 ج.م", img: "tohfa/z/f.jpeg", stock: 1 },
     { name: "  مقزمه معدن مضيئه اسود", price: "520 ج.م", img: "tohfa/z/f0.jpeg", stock: 1 },
