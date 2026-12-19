@@ -550,7 +550,7 @@ const allProducts = [
   colors: [
     { name: "أسود", hex: "#000000", img:"tohfa/ab0.jpeg", stock: 2 },
     { name: "أبيض", hex: "#ffffff", img: "tohfa/ab1.jpeg", stock: 2 },
-    { name: "ذهبي", hex: "#d4af37", img: "tohfa/ab2.jpeg",  stock: 2}
+    { name: "ذهبي", hex: "#d1531d", img: "tohfa/ab2.jpeg",  stock: 2}
   ] },
 
     { name: " اباجوره شاين مضيئه", price:600 , img: "tohfa/ab3.jpeg", stock: 3 },
