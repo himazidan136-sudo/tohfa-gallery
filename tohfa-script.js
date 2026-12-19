@@ -1,8 +1,5 @@
-JavaScript
-Tohfa script
- · JS
 // tohfa/tohfa-script.js
- 
+
 /* ==========================================================
    1) الإعدادات العامة وتحميل السلة من المتصفح
    - CART_STORAGE_KEY: مفتاح واحد موحّد بنستخدمه في كل مكان بدل ما
@@ -12,13 +9,13 @@ Tohfa script
    ========================================================== */
 const CART_STORAGE_KEY = 'TOHFA_CART';
 let cart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY)) || [];
- 
+
 /* ==========================================================
    2) تشغيل الكود عند تحميل الصفحة
    ========================================================== */
 document.addEventListener('DOMContentLoaded', () => {
     updateCartUI();
- 
+
     // 🐞 تم نقل تأثير النافبار عند السكرول هنا جوه DOMContentLoaded
     // عشان نتأكد إن عنصر .navbar موجود فعلاً قبل ما نتعامل معاه
     const nav = document.querySelector('.navbar');
@@ -28,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
- 
+
 /* ==========================================================
    3) فتح / قفل السلة الجانبية
    🐞 تم إصلاح: كانت بتقفل سكرول الصفحة بـ inline style مباشر
@@ -39,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function toggleCart() {
     const cartOverlay = document.getElementById('cartOverlay');
     if (!cartOverlay) return;
- 
+
     cartOverlay.classList.toggle('active');
     
     // لو السلة فتحت، اقفل سكرول الصفحة الرئيسية
@@ -49,7 +46,7 @@ function toggleCart() {
         document.body.classList.remove('stop-scrolling');
     }
 }
- 
+
 /* ==========================================================
    4) إضافة منتج للسلة
    - لو المنتج موجود بالفعل بيزود الكمية بس، غير كده بيضيفه جديد
@@ -63,7 +60,7 @@ function addToCart(name, price, img, stock, btn) {
     // stock: أقصى كمية متاحة من المنتج (لو مش متبعتة، بتتحسب لا نهائية
     // يعني من غير حد أقصى - للتوافق مع أي استدعاء قديم للدالة)
     const maxStock = (typeof stock === 'number') ? stock : Infinity;
- 
+
     const existing = cart.find(item => item.name === name);
     if (existing) {
         if (existing.qty + 1 > maxStock) {
@@ -80,7 +77,7 @@ function addToCart(name, price, img, stock, btn) {
         cart.push({ name, price, img, qty: 1, stock: maxStock });
     }
     saveAndRefresh();
- 
+
     // أنيميشن زرار الطلب: بيقبل الزرار كباراميتر، ولو مش موصول بيرجع
     // لـ event.target (للتوافق مع onclick="addToCart(...)" القديمة)
     const targetBtn = btn || (typeof event !== 'undefined' ? event.target : null);
@@ -94,7 +91,7 @@ function addToCart(name, price, img, stock, btn) {
         }, 1500);
     }
 }
- 
+
 /* ==========================================================
    4-ب) طلب منتج واحد مباشرة ("طلب المنتج")
    🐞 تم إصلاح: كل صفحات المنتجات كان فيها نظام طلب قديم منفصل
@@ -111,25 +108,25 @@ function orderNow(name, price, img) {
     addToCart(name, price, img);
     checkout();
 }
- 
+
 /* ==========================================================
    5) تغيير كمية منتج في السلة (+ / -)
    لو الكمية نزلت لأقل من 1 بيشيل المنتج من السلة تلقائياً
    ========================================================== */
 function changeQty(index, delta) {
     if (!cart[index]) return;
- 
+
     // منع الزيادة فوق الكمية المتاحة فعليًا من المنتج
     if (delta > 0 && typeof cart[index].stock === 'number' && cart[index].qty + delta > cart[index].stock) {
         alert(`متأسفين، الكمية المتاحة من "${cart[index].name}" هي ${cart[index].stock} فقط.`);
         return;
     }
- 
+
     cart[index].qty += delta;
     if (cart[index].qty < 1) return removeFromCart(index);
     saveAndRefresh();
 }
- 
+
 /* ==========================================================
    6) حذف منتج من السلة نهائياً
    ========================================================== */
@@ -137,7 +134,7 @@ function removeFromCart(index) {
     cart.splice(index, 1);
     saveAndRefresh();
 }
- 
+
 /* ==========================================================
    7) حفظ السلة في localStorage وتحديث الواجهة فوراً
    ========================================================== */
@@ -145,7 +142,7 @@ function saveAndRefresh() {
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
     updateCartUI();
 }
- 
+
 /* ==========================================================
    8) رسم عناصر السلة في الواجهة + حساب الإجمالي + تحديث البادج
    🐞 تم إصلاح: أضفنا تحقق (guard) على badge و totalDisp زي ما كان
@@ -156,18 +153,18 @@ function updateCartUI() {
     const list = document.getElementById('cartItemsList');
     const badge = document.getElementById('cartBadge');
     const totalDisp = document.getElementById('cartTotal');
- 
+
     if (!list) return;
- 
+
     list.innerHTML = '';
     let total = 0;
     let count = 0;
- 
+
     cart.forEach((item, index) => {
         let priceNum = parseFloat(item.price.toString().replace(/[^\d.]/g, ''));
         total += (priceNum * item.qty);
         count += item.qty;
- 
+
         list.innerHTML += `
             <div class="cart-item animate-reveal">
                 <img src="${item.img}">
@@ -184,11 +181,11 @@ function updateCartUI() {
             </div>
         `;
     });
- 
+
     if (badge) badge.innerText = count;
     if (totalDisp) totalDisp.innerText = total.toLocaleString() + " ج.م";
 }
- 
+
 /* ==========================================================
    9) إتمام الطلب: بيقفل السلة الجانبية ويفتح فورم بيانات الطلب
    🐞 تمت إضافة: تعبئة تلقائية لتفاصيل السلة (المنتجات + الإجمالي)
@@ -204,7 +201,7 @@ function openOrderForm(name, price) {
     document.getElementById('mTitle').innerText = "طلب: " + name;
     document.getElementById('orderModal').style.display = 'flex';
 }
- 
+
 // 2. وظيفة إتمام الطلب من السلة (الزرار اللي جوه السلة)
 // وظيفة إتمام الطلب من السلة
 function checkout() {
@@ -216,16 +213,16 @@ function checkout() {
     // تجميع المنتجات
     let itemsSummary = cart.map(item => `${item.name} (x${item.qty})`).join(' + ');
     let totalValue = document.getElementById('cartTotal').innerText;
- 
+
     // ملى الخانات المخفية
     document.getElementById('hiddenProd').value = itemsSummary;
     document.getElementById('hiddenPrice').value = totalValue;
     document.getElementById('mTitle').innerText = "إتمام طلب السلة";
- 
+
     const cartOverlay = document.getElementById('cartOverlay');
     if (cartOverlay) cartOverlay.classList.remove('active');
     document.body.classList.remove('stop-scrolling');
- 
+
     document.getElementById('orderModal').style.display = 'flex'; // فتح الأبلكيشن
 }
 /* ==========================================================
@@ -235,7 +232,7 @@ function checkout() {
    يكتبها تاني).
    ========================================================== */
 const SHOP_WHATSAPP = '201003206544';
- 
+
 function sendOrderViaWhatsApp() {
     const val = id => (document.getElementById(id) ? document.getElementById(id).value : '');
     const text =
@@ -248,31 +245,31 @@ function sendOrderViaWhatsApp() {
     // location.href بدل window.open عشان المتصفحات مابتحجبهاش
     window.location.href = 'https://wa.me/' + SHOP_WHATSAPP + '?text=' + encodeURIComponent(text);
 }
- 
+
 function offerWhatsAppFallback(reason) {
     if (confirm(reason + '\n\nتحب تبعت الطلب على واتساب بدل كده؟')) {
         sendOrderViaWhatsApp();
     }
 }
- 
+
 async function sendFinalOrder() {
     const form = document.getElementById('orderForm');
     const btn = document.getElementById('submitBtn');
- 
+
     if(form.checkValidity()) {
         btn.innerText = "جاري الإرسال...";
         btn.disabled = true;
- 
+
         const formData = new FormData(form);
- 
+
         try {
             const response = await fetch("https://api.web3forms.com/submit", {
                 method: "POST",
                 body: formData
             });
- 
+
             const result = await response.json();
- 
+
             if (result.success) {
                 alert("تم استلام طلبك بنجاح! شكراً لك.");
                 localStorage.removeItem(CART_STORAGE_KEY); // تصفير السلة
@@ -305,7 +302,7 @@ function closeOrderForm() {
         document.body.style.overflow = 'auto'; 
     }
 }
- 
+
 // زيادة تأكيد: قفل المودال لو الزبون داس في أي حتة فاضية بره المربع
 window.onclick = function(event) {
     const modal = document.getElementById('orderModal');
@@ -318,13 +315,13 @@ function openLightbox(src) {
     const modal = document.getElementById('imageModal');
     const fullImg = document.getElementById('fullImage');
     if(!modal || !fullImg) return; // حماية لو الكود مش موجود في الصفحة
- 
+
     fullImg.src = src;
     modal.style.display = 'flex';
     setTimeout(() => modal.classList.add('active'), 10);
     document.body.style.overflow = 'hidden'; // قفل سكرول الصفحة
 }
- 
+
 function closeLightbox() {
     const modal = document.getElementById('imageModal');
     if(!modal) return;
@@ -334,283 +331,13 @@ function closeLightbox() {
         document.body.style.overflow = 'auto'; // رجوع السكرول
     }, 400);
 }
- 
+
 // تشغيل الميزة على كل الصور تلقائياً
 document.addEventListener('click', function(e) {
     if (e.target.tagName === 'IMG' && (e.target.closest('.gallery-item') || e.target.closest('.product-img'))) {
         openLightbox(e.target.src);
     }
 });
-/* ==========================================================
-   🆕 دالة التحقق من توفر المنتج
-   - أي منتج من غير خاصية available بيتحسب متاح تلقائيًا
-   - عشان تخلي منتج "خلصت كميته"، ضيف له: available: false
-     مثال: { name: "...", price: 500, img: "...", available: false }
-   ========================================================== */
-/* ==========================================================
-   🆕 دالة التحقق من توفر المنتج (نسخة محدّثة)
-   - لو المنتج فيه خانة stock (رقم الكمية المتاحة)، بيتقفل تلقائي
-     لما الرقم يوصل لصفر أو أقل، من غير ما تحتاج تكتب available:false
-     يدوي كل مرة. مثال: { name: "...", price: 500, img: "...", stock: 3 }
-   - لسه بتدعم الطريقة القديمة (available: false) لو حابب تستخدمها
-     لمنتج معينه من غير عد كمية.
-   - أي منتج من غير stock ومن غير available بيتحسب متاح تلقائيًا.
-   ========================================================== */
-/* ==========================================================
-   🎨 ألوان المنتج (اختياري لأي منتج)
-   عشان منتج يبقى له ألوان، ضيف له خانة colors جوه بياناته:
- 
-   { name: "فاز سيراميك", price: "700 ج.م", img: "tohfa/vase/a.jpeg", stock: 1,
-     colors: [
-        { name: "أسود", hex: "#111111", img: "tohfa/vase/a-black.jpeg" },
-        { name: "أبيض", hex: "#ffffff", img: "tohfa/vase/a-white.jpeg", stock: 2 },
-        { name: "ذهبي", hex: "#d4af37", img: "tohfa/vase/a-gold.jpeg",  stock: 0 }
-     ] }
- 
-   - name : اسم اللون (بيظهر للعميل وبيتكتب في الطلب).      (مطلوب)
-   - hex  : لون الدايرة (#111 أو red). لو مش مكتوب بيظهر زرار بالاسم. (اختياري)
-   - img  : صورة المنتج بالون ده، بتظهر لما العميل يختاره.   (اختياري)
-   - stock: الكمية المتاحة من اللون ده. لو مش مكتوب بنستخدم stock المنتج
-            (يعني كل لون عنده نفس الكمية). stock: 0 = اللون ده خلص.
-   المنتج كله بيتعلّم Sold Out لما كل ألوانه تخلص.
-   ========================================================== */
-function hasColors(item) {
-    return Array.isArray(item.colors) && item.colors.length > 0;
-}
- 
-function colorStock(item, color) {
-    if (typeof color.stock === 'number') return color.stock;
-    if (typeof item.stock === 'number') return item.stock;
-    return Infinity;
-}
- 
-function colorAvailable(item, color) {
-    return color.available !== false && colorStock(item, color) > 0;
-}
- 
-function isAvailable(item) {
-    if (hasColors(item)) return item.colors.some(c => colorAvailable(item, c));
-    if (typeof item.stock === 'number') return item.stock > 0;
-    return item.available !== false;
-}
- 
-// القوايم بالمفتاح بتاعها (بتتنده وقت الضغط، فمفيش مشكلة إنها متعرّفة تحت)
-function getColorList(key) {
-    const lists = { all: allProducts, flowers: flowerProducts, vases: vasesProducts, wall: wallProducts };
-    return lists[key] || [];
-}
- 
-// صورة الكارت الأولى: لو لون واحد بس متاح وله صورة، بنعرضها
-function cardImg(item) {
-    if (!hasColors(item)) return item.img;
-    const avail = item.colors.filter(c => colorAvailable(item, c));
-    return (avail.length === 1 && avail[0].img) ? avail[0].img : item.img;
-}
- 
-// شريط اختيار الألوان اللي بيتحط تحت السعر
-function colorPickerHtml(item, key, idx) {
-    if (!hasColors(item)) return '';
-    const avail = item.colors.filter(c => colorAvailable(item, c));
-    const pre = avail.length === 1 ? item.colors.indexOf(avail[0]) : -1; // لون واحد متاح = بيتختار لوحده
-    const swatches = item.colors.map((c, i) => {
-        const ok = colorAvailable(item, c);
-        const cls = 'color-swatch' + (c.hex ? '' : ' text') + (ok ? '' : ' sold') + (i === pre ? ' selected' : '');
-        const style = c.hex ? ` style="--swatch:${c.hex}"` : '';
-        return `<button type="button" class="${cls}"${style} title="${c.name}" data-color="${i}" ${ok ? '' : 'disabled'} onclick="pickColor(this)">${c.hex ? '' : c.name}</button>`;
-    }).join('');
-    return `<div class="color-picker" data-list="${key}" data-idx="${idx}" data-selected="${pre}">
-                        <span class="color-label">اللون: <b class="color-name">${pre >= 0 ? item.colors[pre].name : 'اختار اللون'}</b></span>
-                        <div class="color-swatches">${swatches}</div>
-                    </div>`;
-}
- 
-// لما العميل يدوس على لون: نعلّمه ونبدّل صورة الكارت
-function pickColor(btn) {
-    const picker = btn.closest('.color-picker');
-    const card = btn.closest('.product-card');
-    if (!picker || !card) return;
-    const item = getColorList(picker.dataset.list)[picker.dataset.idx];
-    if (!item) return;
-    const color = item.colors[btn.dataset.color];
-    picker.querySelectorAll('.color-swatch').forEach(b => b.classList.remove('selected'));
-    btn.classList.add('selected');
-    picker.dataset.selected = btn.dataset.color;
-    picker.querySelector('.color-name').textContent = color.name;
-    picker.classList.remove('need-pick');
- 
-    const img = card.querySelector('.product-img');
-    if (img && color.img && img.getAttribute('src') !== color.img) {
-        img.classList.add('color-swap');
-        const done = () => img.classList.remove('color-swap');
-        img.onload = done;
-        img.onerror = done;
-        img.src = color.img;
-    }
-}
- 
-// اللون اللي اتختار للكارت اللي فيه الزرار ده (أو تنبيه لو لسه ماتختارش)
-function getSelectedColor(btn) {
-    const card = btn.closest('.product-card');
-    const picker = card && card.querySelector('.color-picker');
-    if (!picker) return null;
-    const item = getColorList(picker.dataset.list)[picker.dataset.idx];
-    const i = parseInt(picker.dataset.selected, 10);
-    if (!item || isNaN(i) || i < 0) {
-        picker.classList.add('need-pick');
-        setTimeout(() => picker.classList.remove('need-pick'), 1200);
-        alert('اختار اللون الأول');
-        return null;
-    }
-    return { item, color: item.colors[i] };
-}
- 
-// اسم المنتج بعد ما اللون يتضاف له (ده اللي بيظهر في السلة وفي إيميل الطلب)
-function colorizedName(item, color) {
-    return String(item.name).trim() + ' - لون ' + color.name;
-}
- 
-function orderColor(btn) {
-    const sel = getSelectedColor(btn);
-    if (!sel) return;
-    const priceText = (typeof sel.item.price === 'number') ? sel.item.price + ' ج.م' : sel.item.price;
-    openOrderForm(colorizedName(sel.item, sel.color), priceText);
-}
- 
-function cartColor(btn) {
-    const sel = getSelectedColor(btn);
-    if (!sel) return;
-    const stock = colorStock(sel.item, sel.color);
-    addToCart(colorizedName(sel.item, sel.color), sel.item.price, sel.color.img || sel.item.img,
-              isFinite(stock) ? stock : undefined, btn);
-}
- 
-// خصائص زراري "طلب" و"🛒": المنتج العادي زي ما كان، والمنتج اللي له ألوان بيستخدم دوال الألوان
-function orderBtnAttr(item, available, priceText) {
-    if (!available) return 'disabled';
-    if (hasColors(item)) return 'onclick="orderColor(this)"';
-    return `onclick="openOrderForm('${item.name}', '${priceText}')"`;
-}
- 
-function cartBtnAttr(item, available) {
-    if (!available) return 'disabled';
-    if (hasColors(item)) return 'onclick="cartColor(this)"';
-    const priceArg = (typeof item.price === 'number') ? item.price : `'${item.price}'`;
-    return `onclick="addToCart('${item.name}', ${priceArg}, '${item.img}', ${typeof item.stock === 'number' ? item.stock : 'undefined'})"`;
-}
- 
-// 1. مخزن المنتجات (ضيف هنا كل المنتجات اللي معاك في ثواني)
-const allProducts = [
-    { name: " طقم شمعدان اسود ", price: 1550, img: "tohfa/sham3dan3.jpeg", stock: 1 },
-    { name: "طقم شمعدان استرس معدن ", price: 750, img: "tohfa/sham3dan4.jpeg", stock: 2 },
-    { name: "   طقم شمعدان اسود مموج", price: 1050, img: "tohfa/sham3dan5.jpeg", stock: 3 },
-    { name: " طقم شمعدان معدن كريستال ", price: 550, img: "tohfa/sham3dan6.jpeg", stock: 2 },
-    { name: "  طقم شمعدان معدن كريستال عريض", price: 550, img: "tohfa/sham3dan7.jpeg", stock: 2 },
-    { name: " شمعدان معدن فردي ", price: 250, img: "tohfa/sham3dan8.jpeg", stock: 2 },
-    { name: " شمعدان معدن زوجي ", price: 350, img: "tohfa/sham3dan10.jpeg", stock : 2 },
-    { name: " طقم شمعدان نحاس شمبين ", price: 1350, img: "tohfa/sham3dan9.jpeg", stock: 1 },
- 
-    { name: "شمعدان ثلاثي ", price: 1495, img: "tohfa/sham3dan.jpg.jpeg", stock: 1 },
-    { name: "طقم شمعدان ميرور حلقات ", price: 1100, img: "tohfa/sham3dan1.jpeg", stock: 2 },
-    { name: "طقم شمعدان ميرور ورد ", price: 1250, img: "tohfa/sham3dan2.jpeg", stock: 2 },
-    { name: "مبخره هيدستينس", price: 600, img: "tohfa/mab5ara.jpg.jpeg", stock: 1 },
-    { name: "مبخره هيدستينس افريقيه", price: 630, img: "tohfa/decorm.jpeg", stock: 1 },
-    { name: "مبخره شلال", price: 700, img: "tohfa/mab5aras.jpeg", stock: 1 },
-    { name: "مبخره شلال بوزي", price: 550, img: "tohfa/mab5aras0.jpeg", stock: 1 },
- 
-    { name: " طقم طرابيزه 3 قطع اسود", price: 1550, img: "tohfa/tb.jpeg", stock: 1 },
-    { name: " طقم طرابيزه 3 قطع ازرق", price: 1550, img: "tohfa/tbl.jpeg", stock: 1 },
-    { name: " طقم طرابيزه قطعتين بابيبلو", price: 1650, img: "tohfa/tw.jpeg", stock: 1 },
-    { name: "طرابيزه اسود", price: 650, img: "tohfa/tb1.jpeg", stock: 1 },
- 
-    { name: "ديكور اب", price: 450, img: "tohfa/decor0.jpeg", stock: 1 },
-    { name: "ديكور اب اريكه", price: 450, img: "tohfa/decor2.jpeg", stock: 1 },
-    { name: "بنت عوسه ابيض", price: 700, img: "tohfa/decor3.jpeg", stock: 0 },
-    { name: "بنت عوسه مع طبق", price: 750, img: "tohfa/decor4.jpeg", stock: 0 },
-    { name: "انتيك امراه دهبي", price: 705, img: "tohfa/decor5.jpeg", stock: 1 },
-    { name: "طقم تفاحه مستورد ", price: 1300, img: "tohfa/decor6.jpeg", stock: 1 },
- 
-    { name: "بلوره مع حامل معدني", price: 300, img: "tohfa/decorb.jpeg", stock: 1 },
-    { name: "بلوره مع حامل رخام", price: 300, img: "tohfa/decorb1.jpeg", stock: 1 },
-    { name: "بلوره تاور", price: 400, img: "tohfa/decorb2.jpeg", stock: 1 },
-    { name: "انتيكه اقراص ملونه", price: 500, img: "tohfa/decoran.jpeg", stock: 1 },
-    { name: " اباجوره سمارت", price:580 , img: "tohfa/abajora.jpg.jpeg", stock: 1 },
-    { name: " اباجوره يقطينه مضيئه", price:845 , img: "tohfa/decora.jpeg", stock: 1 },
-    { name: " اباجوره ليد قابل للطي", price:590 , img: "tohfa/decora0.jpeg", stock: 1 },
- 
-    { name: "بوكس مناديل بابلز ابيض", price:500 , img: "tohfa/decor3w.jpeg", stock: 1 },
-    { name: "بوكس مناديل بابلز اسود", price:400 , img: "tohfa/decor3b.jpeg", stock: 1 },
-    { name: "بوكس مناديل حبل مستورد", price:550 , img: "tohfa/decore3w0.jpeg", stock: 1 },
-    { name: "بوكس مناديل صدفه ", price:600 , img: "tohfa/decore3g.jpeg", stock: 1 },
-    { name: "بوكس مناديل شنطه يد", price:650 , img: "tohfa/decore3g0.jpeg", stock: 1 },
- 
-    { name: "رصيف", price:600 , img: "tohfa/decorr.jpeg", stock: 1 },
-        { name: "كره استانلس  ", price:700 , img: "tohfa/decor1.jpeg", stock: 1 },
-    { name: "نتيجه دبدوب  ", price:250 , img: "tohfa/decoren.jpeg", stock: 1 },
-    { name: "مركب بحري ديكور صغير  ", price:600 , img: "tohfa/decormr.jpeg", stock: 1 },
-    { name: "مركب بحري ديكور كبير  ", price:720 , img: "tohfa/decormr1.jpeg", stock: 1 },
-    { name: "كريستال حصان ", price:1750 , img: "tohfa/decorh.jpeg", stock: 1 },
-    { name: "كريستال راس حصان ", price:1250 , img: "tohfa/decorh1.jpeg", stock: 1 },
-    { name: "قطعتين كريستال وزه ", price:2450 , img: "tohfa/decorw.jpeg", stock: 0 },
-    { name: "مرايا بابلز  ", price:250 , img: "tohfa/dm.jpeg", stock: 1 },
-    { name: "مرايا كريستال  ", price:490 , img: "tohfa/dm0.jpeg", stock: 1 },
-        { name: "مرايا ضد الكسر  ", price:1100 , img: "tohfa/dm1.jpeg", stock: 0 },
- 
-    { name: "مبخره ليد   ", price:490 , img: "tohfa/df.jpeg", stock: 1 },
-    { name: "فواحه اطفال ", price:320 , img: "tohfa/df0.jpeg", stock: 1 },
-    { name: "فواحه اطفال قطه  ", price:230 , img: "tohfa/df1.jpeg", stock: 1 },
-    { name: "فاز فواحه معطر  ", price:485 , img: "tohfa/fowaha.jpeg", stock: 1 },
- 
-    { name: "شياله ميرور  ", price:1500 , img: "tohfa/shayala0.jpeg", stock: 2 },
-        { name: "طثم شياله قطعتين ميرور  ", price:1550 , img: "tohfa/shayala11.jpeg", stock: 2 },
- 
-    { name: "صينيه تقديم  ", price:350 , img: "tohfa/shayala.jpeg", stock: 1 },
-    { name: "منظم ابيض  ", price:1100 , img: "tohfa/shayala1.jpeg", stock: 1 },
-    { name: "صينيه معدن ورقه صغير  ", price:300 , img: "tohfa/shayala2.jpeg", stock: 1 },
-    { name: "صينيه معدن ورقه كبير  ", price:400 , img: "tohfa/shayala3.jpeg", stock: 1 },
-    { name: "طقم ستاند قطعتين ميرور  ", price:2600 , img: "tohfa/shayala4.jpeg", stock: 1 },
-    { name: "بوله ميرور ", price:685 , img: "tohfa/shayala5.jpeg", stock: 1 },
-    { name: "طبق ميرور", price:850 , img: "tohfa/shayala6.jpeg", stock: 1 },
-    { name: "طبق الترا", price:1450 , img: "tohfa/shayala7.jpeg", stock: 1 },
-    { name: "طبق الترا عريض", price:1450 , img: "tohfa/shayala8.jpeg", stock: 1 },
-    { name: "بونبونيره الترا", price:935 , img: "tohfa/shayala9.jpeg", stock: 1 },
- 
-    { name: "ساعه دبل فيس جولد   ", price:550 , img: "tohfa/sa3a4.jpeg", stock: 1 },
-    { name: "ساعه دبل فيس    ", price:550 , img: "tohfa/sa3a5.jpeg", stock: 1 },
-    { name: "ساعه ريزن مستورد  ", price:2200 , img: "tohfa/sa3a3.jpeg", stock: 1 },
-    { name: "ساعه بحار اطفال  ", price:735 , img: "tohfa/sa3a.jpeg", stock: 1 },
-    { name: "ساعه منبه باستل تركي  ", price:600 , img: "tohfa/sa3a1.jpeg", stock: 1 },
-    { name: "ساعه منبه صغير  ", price:300 , img: "tohfa/sa3a2.jpeg", stock: 1 },
- 
-    // عشان تضيف منتج جديد.. خد السطر اللي فوق "نسخ" وغير البيانات بس
-];
- 
-// 2. وظيفة "رص" المنتجات تلقائياً في الصفحة
-function renderProducts() {
-    const container = document.getElementById('products-list');
-    if (!container) return; // حماية لو الصفحة مفيهاش المكان ده
- 
-    container.innerHTML = ''; // تنظيف المكان الأول
- 
-    allProducts.forEach((product, idx) => {
-        const available = isAvailable(product);
-        container.innerHTML += `
-            <div class="product-card glass-card ${available ? '' : 'out-of-stock'}">
-                <img src="${cardImg(product)}" class="product-img" loading="lazy">
-                ${available ? '' : '<span class="out-of-stock-badge">Sold Out</span>'}
-                <span class="product-name">${product.name}</span>
-                <span class="product-price">${product.price} ج.م</span>
-                    ${colorPickerHtml(product, 'all', idx)}
-                <div class="btn-group">
-                    <button class="order-btn" ${orderBtnAttr(product, available, product.price + ' ج.م')}>طلب</button>
-                    <button class="add-to-cart-btn" ${cartBtnAttr(product, available)}>🛒</button>
-                </div>
-            </div>
-        `;
-    });
-}
- 
-// تشغيل الوظيفة أول ما الصفحة تفتح
-document.addEventListener('DOMContentLoaded', renderProducts);
 /* ==========================================================
    🆕 دالة التحقق من توفر المنتج
    - أي منتج من غير خاصية available بيتحسب متاح تلقائيًا
