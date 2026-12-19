@@ -500,7 +500,7 @@ const allProducts = [
     { name: "شمعدان ايكيا مستورد", price: "400 ج.م", img: "tohfa/sham3dan.jpeg", stock: 1,
   colors: [
     { name: "أسود", hex: "#111111", img: "tohfa/sham3dan-b.jpeg", stock: 2 },
-    { name: "أبيض", hex: "#ffffff", img: "tohfa/sham3dan.jpeg", stock: 2 },
+    { name: "فضي", hex: "#927e7e", img: "tohfa/sham3dan.jpeg", stock: 2 },
     { name: "ذهبي", hex: "#d4af37", img: "tohfa/sham3dan-g.jpeg",  stock: 2}
   ] },
 
