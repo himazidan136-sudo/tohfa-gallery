@@ -501,8 +501,7 @@ const allProducts = [
         colors: [
   { name: "أسود", hex: "#111111", img: "tohfa/vase/a-black.jpeg" },
   { name: "أبيض", hex: "#ffffff", img: "tohfa/vase/a-white.jpeg" }
-]
-    },
+]},
 
     { name: "طقم شمعدان استرس معدن ", price: 750, img: "tohfa/sham3dan4.jpeg", stock: 2 },
     { name: "   طقم شمعدان اسود مموج", price: 1050, img: "tohfa/sham3dan5.jpeg", stock: 3 },
