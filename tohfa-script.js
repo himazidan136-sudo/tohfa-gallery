@@ -538,7 +538,14 @@ const allProducts = [
     { name: "ديكور اب", price: 450, img: "tohfa/decor0.jpeg", stock: 1 },
     { name: "بنت عوسه ابيض", price: 800, img: "tohfa/decor3.jpeg", stock: 1 },
     { name: "بنت عوسه مع طبق", price: 900, img: "tohfa/decor4.jpeg", stock: 1},
-    { name: "كاواس  مع طبق ابيض", price: 750, img: "tohfa/decor8.jpeg", stock: 1},
+    { name: "كاواس  مع طبق ابيض", price: 750, img: "tohfa/decor8.jpeg", stock: 1, colors: [
+    { name: "أسود", hex: "#111111", img: "tohfa/sham3dan-b.jpeg", stock: 2 },
+    { name: "فضي", hex: "#b8adad", img: "tohfa/sham3dan.jpeg", stock: 2 },
+    { name: "ذهبي", hex: "#d4af37", img: "tohfa/sham3dan-g.jpeg",  stock: 2}
+  ] },
+
+
+
     { name: "كاواس  مع طبق اسود", price: 750, img: "tohfa/decor9.jpeg", stock: 1},
 
     { name: "انتيك امراه يوجا", price: 850, img: "tohfa/yoga.jpeg", stock: 1 },
