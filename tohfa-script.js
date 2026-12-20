@@ -603,7 +603,6 @@ const allProducts = [
     { name: "طبق ميرور", price:850 , img: "tohfa/shayala6.jpeg", stock: 1 },
     { name: "طبق الترا", price:1450 , img: "tohfa/shayala7.jpeg", stock: 1 },
     { name: "طبق الترا عريض", price:1450 , img: "tohfa/shayala8.jpeg", stock: 1 },
-    { name: "بونبونيره الترا", price:935 , img: "tohfa/shayala9.jpeg", stock: 1 },
 
     { name: "ساعه دبل فيس جولد   ", price:550 , img: "tohfa/sa3a4.jpeg", stock: 1 },
     { name: "ساعه دبل فيس    ", price:550 , img: "tohfa/sa3a5.jpeg", stock: 1 },
