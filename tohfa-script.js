@@ -546,8 +546,10 @@ const allProducts = [
 
 
 
-    { name: "انتيك امراه يوجا", price: 850, img: "tohfa/yoga.jpeg", stock: 1 },
-    { name: "انتيك امراه يوجا اسود", price: 850, img: "tohfa/yoga0.jpeg", stock: 1 },
+    { name: "انتيك امراه يوجا", price: 850, img: "tohfa/yoga.jpeg", stock: 1 ,colors: [
+    { name: "أسود", hex: "#111111", img:  "tohfa/yoga0.jpeg", stock: 2 },
+    { name: "فضي", hex: "#b8adad", img: "tohfa/yoga.jpeg", stock: 2 },
+  ] },
 
     { name: "انتيك امراه دهبي", price: 705, img: "tohfa/decor5.jpeg", stock: 1 },
     { name: "طقم تفاحه مستورد ", price: 1300, img: "tohfa/decor6.jpeg", stock: 1 },
