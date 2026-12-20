@@ -691,7 +691,6 @@ const flowerProducts = [
     { name: "رمادي", hex: "#514a4a", img: "tohfa/z/m4-r.jpeg", stock: 1 },
     { name: "أبيض", hex: "#ffffff", img: "tohfa/z/m4.jpeg", stock: 1 },
   ] },
-        { name: " مقزمه صنوبر مستورد  ", price: "450 ج.م", img: "tohfa/z/m5.jpeg", stock: 1 },
 
     { name: " مقزمه معدن مضيئه ابيض ", price: "520 ج.م", img: "tohfa/z/f.jpeg", stock: 1 },
     { name: "  مقزمه معدن مضيئه اسود", price: "520 ج.م", img: "tohfa/z/f0.jpeg", stock: 1 },
