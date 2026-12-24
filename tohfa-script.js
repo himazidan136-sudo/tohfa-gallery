@@ -802,8 +802,8 @@ const vasesProducts = [
     { name: "مزهريه خزفيه ذهبيه صغير", price: "550 ج.م", img: "tohfa/vase/vasesmks.jpeg", stock: 1 },
     { name: "فاز ذهبيه شاين", price: "550 ج.م", img: "tohfa/vase/vasems0.jpeg", stock: 1 },
 
-    { name: "فاز زور اسود ", price: "1000 ج.م", img: "tohfa/vase/vasesz.jpeg", stock: 1 },
-    { name: "فاز زور اسود كبير", price: "1200 ج.م", img: "tohfa/vase/vasesz0.jpeg", stock: 1 },
+    { name: "فاز زور اسود ", price: "700 ج.م", img: "tohfa/vase/vasesz.jpeg", stock: 1 },
+    { name: "فاز زور اسود كبير", price: "800 ج.م", img: "tohfa/vase/vasesz0.jpeg", stock: 1 },
     { name: "مزهريه زجاجيه اسود صغير", price: "780 ج.م", img: "tohfa/vase/vasesmz1.jpeg", stock: 1 },
     { name: "مزهريه زجاجيه اسود ", price: "850 ج.م", img: "tohfa/vase/vasesmz2.jpeg", stock: 1 },
     { name: "فاز اسود ميرور ", price: "1650 ج.م", img: "tohfa/vase/vasesb.jpeg", stock: 1 },
