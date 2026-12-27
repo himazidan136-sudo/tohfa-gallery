@@ -495,6 +495,7 @@ function cartBtnAttr(item, available) {
     return `onclick="addToCart('${item.name}', ${priceArg}, '${item.img}', ${typeof item.stock === 'number' ? item.stock : 'undefined'})"`;
 }
 
+
 // 1. مخزن المنتجات (ضيف هنا كل المنتجات اللي معاك في ثواني)
 const allProducts = [
     { name: "شمعدان ايكيا مستورد", price: "400 ج.م", img: "tohfa/sham3dan.jpeg", stock: 1,
