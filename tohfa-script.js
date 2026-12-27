@@ -795,7 +795,6 @@ const vasesProducts = [
   ] },
 
     { name: "مزهريه ذهبيه كبير", price: "750 ج.م", img: "tohfa/vase/vasesm.jpeg", stock: 1 },
-    { name: "مزهريه ذهبيه وسط", price: "620 ج.م", img: "tohfa/vase/vasesmm.jpeg", stock: 1 },
     { name: "مزهريه ذهبيه صغير", price: "580 ج.م", img: "tohfa/vase/vasesms.jpeg", stock: 1 },
     { name: "مزهريه خزفيه ذهبيه كبير", price: "820 ج.م", img: "tohfa/vase/vasesmk.jpeg", stock: 1 },
     { name: "مزهريه خزفيه ذهبيه وسط", price: "650 ج.م", img: "tohfa/vase/vasesmkm.jpeg", stock: 1 },
