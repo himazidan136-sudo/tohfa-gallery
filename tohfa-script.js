@@ -934,3 +934,78 @@ function renderwall() {
 
 // 3. التأكد من تشغيل الوظيفة
 document.addEventListener('DOMContentLoaded', renderwall);
+
+const DAILY_GALLERY_PER_CATEGORY = 3;
+
+// مولّد أرقام عشوائية ثابت: نفس الـseed = نفس السلسلة (mulberry32)
+function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+function escHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// اختيار صور اليوم: [{ name, img }, ...]
+function dailyGalleryPick(date) {
+    const d = date || new Date();
+    const rnd = mulberry32(d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate());
+    const shuffle = arr => {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(rnd() * (i + 1));
+            const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+    };
+    const seen = new Set();
+    const picks = [];
+    [flowerProducts, vasesProducts, allProducts, wallProducts].forEach(list => {
+        let taken = 0;
+        for (const p of shuffle(list.filter(x => x && x.img && isAvailable(x)))) {
+            if (taken >= DAILY_GALLERY_PER_CATEGORY) break;
+            const img = cardImg(p);
+            if (seen.has(img)) continue; // نفس الصورة مرتين لا
+            seen.add(img);
+            picks.push({ name: String(p.name).trim(), img: img });
+            taken++;
+        }
+    });
+    return shuffle(picks); // خلط الترتيب عشان الأقسام تتوزع
+}
+
+function renderDailyGallery() {
+    const box = document.querySelector('#dailyGallery, .bento-gallery');
+    if (!box) return;
+    const picks = dailyGalleryPick(new Date());
+    if (!picks.length) return; // مفيش منتجات: نسيب الصور اللي في الصفحة زي ما هي
+
+    box.innerHTML = picks.map((p, i) => `
+                <div class="bento-item" style="transition-delay:${((i % 6) * 0.08).toFixed(2)}s">
+                    <img src="${p.img}" loading="lazy" alt="${escHtml(p.name)}">
+                    <div class="bento-overlay"><span>${escHtml(p.name)}</span></div>
+                </div>`).join('');
+
+    // أنيميشن الظهور المتتالي لما الكروت تدخل الشاشة
+    const items = box.querySelectorAll('.bento-item');
+    if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        items.forEach(el => obs.observe(el));
+    } else {
+        items.forEach(el => el.classList.add('active'));
+    }
+}
+document.addEventListener('DOMContentLoaded', renderDailyGallery);
