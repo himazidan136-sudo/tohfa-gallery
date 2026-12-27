@@ -788,7 +788,7 @@ const vasesProducts = [
     { name: "ابيض", hex: "#ffffff", img: "tohfa/vase/vasef0.jpeg",  stock: 1}
   ] },
 
-    { name: "  فاز فخار رمادي ", price: "500 ج.م", img: "tohfa/vase/vasef5.jpeg", stock: 1 ,
+    { name: "  فاز فخار  ", price: "500 ج.م", img: "tohfa/vase/vasef5.jpeg", stock: 1 ,
          colors: [
     { name: "رمادي", hex: "#8c7979", img:"tohfa/vase/vasef5.jpeg", stock: 1 },
     { name: "اخضر", hex: "#05583e", img: "tohfa/vase/vasef6.jpeg",  stock: 1}
