@@ -1,6 +1,6 @@
 // حطه في كل صفحة بعد tohfa-script.js
-const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';
-const SUPABASE_KEY = 'YOUR-PUBLISHABLE-KEY'; // المفتاح العام فقط، ممنوع secret
+const SUPABASE_URL = 'https://wgxumlfvkvlltpcmxcru.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_FGQsXEKzym2isiCfFX--pw_rGvSGufV';
 
 async function sendFinalOrder() {
     const form = document.getElementById('orderForm');
