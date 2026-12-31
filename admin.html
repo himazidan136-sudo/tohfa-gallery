@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تحفة | لوحة التحكم</title>
+<style>
+:root{--bg:#f3f5f4;--card:#fff;--ink:#17302b;--line:#ccd8d4;--main:#1f6b5c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#101a18;--card:#182522;--ink:#e6efec;--line:#31443f;--main:#4fb39d;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:720px;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.6 Tahoma,sans-serif}
+input,select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px;max-width:100%}
+button{cursor:pointer;border-color:var(--main)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row input[type=number]{width:100px}
+img{width:56px;height:56px;object-fit:cover;border-radius:6px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>لوحة تحكم تحفة</h1>
+<div id="login" class="box row">
+  <input id="email" type="email" placeholder="الإيميل">
+  <input id="pass" type="password" placeholder="كلمة السر">
+  <button id="in">دخول</button>
+</div>
+<main id="app" hidden>
+  <div class="row"><button id="tabO">الطلبات</button><button id="tabP">المنتجات</button><button id="out">خروج</button></div>
+  <section id="orders"></section>
+  <section id="products" hidden>
+    <div class="box row">
+      <strong>منتج جديد</strong>
+      <input id="nName" placeholder="اسم المنتج">
+      <input id="nPrice" type="number" min="0" placeholder="السعر">
+      <input id="nStock" type="number" min="0" placeholder="الكمية">
+      <select id="nCat"><option value="home">ديكور</option><option value="flowers">ورد</option><option value="vases">فازات</option><option value="wall">تابلوهات</option></select>
+      <input id="nImg" type="file" accept="image/*">
+      <button id="add">إضافة المنتج</button>
+    </div>
+    <input id="search" placeholder="ابحث باسم المنتج">
+    <div id="list"></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script>
+const db = supabase.createClient('https://wgxumlfvkvlltpcmxcru.supabase.co', 'sb_publishable_FGQsXEKzym2isiCfFX--pw_rGvSGufV');
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const STATUS = { new: 'جديد', confirmed: 'اتأكد', shipped: 'اتشحن', delivered: 'اتسلم', cancelled: 'ملغي' };
+let products = [];
+const fail = error => { if (error) alert('حصل خطأ: ' + error.message); return !!error; };
+
+async function start() {
+  const { data: { session } } = await db.auth.getSession();
+  $('login').hidden = !!session;
+  $('app').hidden = !session;
+  if (session) { loadOrders(); loadProducts(); }
+}
+async function loadOrders() {
+  const { data, error } = await db.from('orders').select('*, order_items(quantity, products(name))').order('id', { ascending: false }).limit(100);
+  if (fail(error)) return;
+  $('orders').innerHTML = data.map(o => `<div class="box">
+    <strong>طلب ${o.id}: ${esc(o.customer_name)}</strong><br>
+    <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a> | ${esc(o.address)}<br>
+    ${o.order_items.map(i => esc(i.products?.name) + ' × ' + i.quantity).join('<br>')}<br>
+    <div class="row">${o.total} ج.م <select data-order="${o.id}">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${k === o.status ? 'selected' : ''}>${v}</option>`).join('')}</select>
+    ${new Date(o.created_at).toLocaleString('ar-EG')}</div></div>`).join('') || '<p>مفيش طلبات لسه.</p>';
+}
+async function loadProducts() {
+  const { data, error } = await db.from('products').select('*').order('id', { ascending: false });
+  if (fail(error)) return;
+  products = data;
+  draw();
+}
+function draw() {
+  const q = $('search').value.trim();
+  const src = u => !u ? '' : u.startsWith('http') ? u : encodeURI(u);
+  $('list').innerHTML = products.filter(p => p.name.includes(q)).slice(0, 40).map(p => `<div class="box row" data-id="${p.id}">
+    <img src="${esc(src(p.image_url))}" alt="" loading="lazy"><span>${esc(p.name)}</span>
+    <label>السعر <input type="number" min="0" value="${p.price}"></label>
+    <label>الكمية <input type="number" min="0" value="${p.stock}"></label>
+    <button>حفظ</button></div>`).join('');
+}
+$('in').onclick = async () => {
+  const { error } = await db.auth.signInWithPassword({ email: $('email').value, password: $('pass').value });
+  if (!fail(error)) start();
+};
+$('out').onclick = async () => { await db.auth.signOut(); location.reload(); };
+$('tabO').onclick = () => { $('orders').hidden = false; $('products').hidden = true; loadOrders(); };
+$('tabP').onclick = () => { $('orders').hidden = true; $('products').hidden = false; loadProducts(); };
+$('search').oninput = draw;
+$('orders').onchange = async e => {
+  const { error } = await db.from('orders').update({ status: e.target.value }).eq('id', e.target.dataset.order);
+  if (fail(error)) loadOrders();
+};
+$('list').onclick = async e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  const box = e.target.closest('[data-id]');
+  const [price, stock] = box.querySelectorAll('input');
+  const { error } = await db.from('products').update({ price: +price.value, stock: +stock.value }).eq('id', box.dataset.id);
+  if (!fail(error)) e.target.textContent = 'اتحفظ';
+};
+$('add').onclick = async () => {
+  const name = $('nName').value.replace(/['"<>\\]/g, '').trim();
+  const file = $('nImg').files[0];
+  if (!name || !$('nPrice').value || !$('nStock').value || !file) return alert('املأ كل البيانات واختار صورة');
+  $('add').disabled = true;
+  const path = Date.now() + '.' + file.name.split('.').pop().toLowerCase();
+  let { error } = await db.storage.from('product-images').upload(path, file);
+  if (!error) ({ error } = await db.from('products').insert({
+    name, category: $('nCat').value, price: +$('nPrice').value, stock: +$('nStock').value,
+    image_url: db.storage.from('product-images').getPublicUrl(path).data.publicUrl
+  }));
+  $('add').disabled = false;
+  if (!fail(error)) { $('nName').value = $('nImg').value = ''; loadProducts(); }
+};
+start();
+</script>
+</body>
+</html>
